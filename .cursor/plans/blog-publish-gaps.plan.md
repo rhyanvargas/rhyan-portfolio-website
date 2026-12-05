@@ -1,9 +1,9 @@
 ---
 name: Blog publish gaps
-overview: "Close SEO/AEO/schema/IA gaps so Payload posts can be publicly published on /blog with metadata, JSON-LD, sitemap/robots, and llms.txt — without inquiry, motion, or AI scope."
+overview: "Close SEO/AEO/schema/IA gaps so Payload posts publish on /blog using @payloadcms/plugin-seo, Next metadata/sitemap/robots, Google BlogPosting JSON-LD, and llmstxt.org /llms.txt — without inquiry, motion, AI, or Projects SEO."
 todos:
   - id: T1
-    content: "REQ-003 — Media collection + Posts fields (excerpt, publishedAt, seo, tags, agentSummary, featuredImage)"
+    content: "REQ-003 — Media + @payloadcms/plugin-seo on Posts; excerpt, publishedAt, tags, agentSummary, featuredImage"
     status: pending
   - id: T2
     content: "REQ-001/002/010 — Move public routes to /blog; redirects from /posts; retarget preview URLs"
@@ -12,67 +12,80 @@ todos:
     content: "REQ-001/008 — Nav Blog link + list/detail UI using excerpt and publishedAt"
     status: pending
   - id: T4
-    content: "REQ-004/005 — generateMetadata + BlogPosting JSON-LD helpers and wire on /blog pages"
+    content: "REQ-004/005 — generateMetadata from meta.* + Google BlogPosting JSON-LD on /blog pages"
     status: pending
   - id: T5
-    content: "REQ-006 — sitemap.xml + robots.txt for published blog URLs only"
+    content: "REQ-006 — Next sitemap.ts + robots.ts for published blog URLs only"
     status: pending
   - id: T6
-    content: "REQ-007 — /llms.txt from identity + published posts (agentSummary when set)"
+    content: "REQ-007 — /llms.txt (llmstxt.org); document Google ignores for ranking; no Firecrawl runtime"
     status: pending
   - id: T7
-    content: "REQ-009/010 — Vitest for mappers/where/sitemap/redirects; docs touch for new fields; pnpm verify"
+    content: "REQ-009/010 — Vitest for mappers/where/sitemap/llms/redirects; create-article field notes; pnpm verify"
     status: pending
   - id: T8
-    content: "VERIFY/REVIEW — refute-minded check vs living spec; no implement claim without verify"
+    content: "VERIFY/REVIEW — refute vs living spec + approved sources; no implement claim without verify"
     status: pending
 isProject: false
 ---
 
 # Blog publish gaps — Implementation Plan
 
-> **For agentic workers:** Do **not** start until Rhyguy approves (1) the SEO/AEO **source report**, (2) the living spec, and (3) this plan. Then use `/implement-spec`. Prefer task-by-task commits on a `cursor/*` or `feat/*` branch cut from **`dev`**.
+> **For agentic workers:** Do **not** start `/implement-spec` until Rhyguy **explicitly approves this resynced plan**. Prefer task-by-task commits on a branch cut from **`dev`**.
 
-**Goal:** Make the CMS blog publicly publish-ready (SEO, AEO, enriched Posts, `/blog` IA).
+**Goal:** Make the CMS blog publicly publish-ready (SEO Plugin, AEO/`llms.txt`, enriched Posts, `/blog` IA).
 
-**Architecture:** Extend the existing Payload-embedded Next app. Keep collection slug `posts`. Public IA moves to `/blog`. Discovery artifacts (`sitemap`, `robots`, `llms.txt`) are App Router route handlers / MetadataRoutes reading the same Local API helpers as the UI.
+**Architecture:** Extend the existing Payload-embedded Next app. Collection slug stays `posts`; public IA is `/blog`. Use official `@payloadcms/plugin-seo` for CMS `meta`. Discovery via Next MetadataRoutes + first-party `/llms.txt` route. JSON-LD follows Google BlogPosting. Same SEO plugin can later cover Projects without a second plugin install (out of scope here).
 
-**Tech Stack:** Next 15 App Router, Payload 3, Lexical rich text, Vitest, Tailwind/shadcn (existing).
+**Tech Stack:** Next 15 App Router, Payload 3, `@payloadcms/plugin-seo`, Lexical, Vitest, Tailwind/shadcn (existing). **No** Firecrawl runtime dependency.
 
 **Spec:** [`.cursor/docs/specs/blog-publish-gaps.md`](../docs/specs/blog-publish-gaps.md)
 
 **User-visible plan mirror:** Project store `docs/blog-publish-gaps-plan.md`
 
-## Sources (pending approval)
+**Approved sources:** Project store `docs/blog-seo-aeo-sources.md` §1 shortlist (binding). Semrush/Firecrawl supporting only.
 
-**Status:** Not locked. Rhyguy asked for SEO/AEO source research (skills, Payload docs, Firecrawl, Semrush) **before** those inputs are locked into this plan.
+## Sources (approved)
 
-| Item | State |
-|------|--------|
-| Source report (draft by sibling worker) | Project store `docs/blog-seo-aeo-sources.md` — **awaiting Rhyguy approval** |
-| Citations in this plan / living spec | **None claimed as approved** from Firecrawl, Semrush, or Payload SEO docs |
-| Plan sync after approval | Re-run plan/spec update: fold approved sources into REQs/tasks; replace this section with an approved sources list + links |
+| # | Binding source | Plan use |
+|---|---|---|
+| 1 | Next.js `generateMetadata` + Metadata/OG | T4 |
+| 2 | Next.js `sitemap` + `robots` | T5 |
+| 3 | [Payload SEO Plugin](https://payloadcms.com/docs/plugins/seo) | T1, T4 — **required**; not hand-rolled `seo` group |
+| 4 | Payload Uploads | T1 Media |
+| 5 | Payload Drafts (+ Preview for path retarget) | T2, T5–T6 draft exclusion |
+| 6 | Payload + Next.js dynamic sitemap guide | T5 Local API pattern; `_status: published` |
+| 7 | Google Article / BlogPosting | T4 JSON-LD **primary** |
+| 8 | Google AI optimization guide | T6 — document Google ignores `llms.txt` for ranking |
+| 9 | llmstxt.org v2.1 | T6 format |
+| 10 | site-platform-plan §4 | T2–T3 `/blog` IA |
 
-Do **not** invent Semrush/Firecrawl/Payload SEO citations here. Do **not** treat readiness assessment or site-platform-plan alone as substitute research approval. SEO/AEO REQs (metadata, JSON-LD, sitemap/robots, `llms.txt`, schema fields) remain provisional until the source report is approved and this plan is resynced.
+**Supporting only:** Semrush (editorial/on-page), Firecrawl (optional audit/generation notes — **no** dependency).
+
+## Future: Projects SEO (follow-on epic)
+
+Reuse the **same** `@payloadcms/plugin-seo` config + Next `generateMetadata` + sitemap helpers for Projects / `/work/[slug]` later. Do **not** add a second SEO plugin. **Not in T1–T8.**
 
 ## Global Constraints
 
 - Base PRs on **`dev`** (feat→dev→main); cut branch from `dev`
 - Human-reviewed copy only; no auto-publish pipelines
-- Do not implement inquiry CTA, motion, or on-site AI
+- Do not implement inquiry CTA, motion, on-site AI, or Projects SEO
 - Do not cut homepage off `portfolioConfig` or conflate post `tags` with Technologies/Skills
 - Prefer absolute site URL via existing `getServerURL()` / env pattern
 - Sitemap lists only real 200 routes (no fake `/about` page entries)
-- Excerpt required for publish-ready metadata fallbacks; no Lexical plaintext extractor in MVP
-- Architecture tracer: **N/A — proven** (see spec); still ship T1→T4 before T5–T6
+- Excerpt / `meta.description` fallbacks; no Lexical plaintext extractor in MVP
+- Architecture tracer: **N/A — proven**; still ship T1→T4 before T5–T6
+- `/llms.txt` is agent discovery, **not** a Google ranking claim
 
 ## Review Focus
 
 1. Draft posts leaking into sitemap, `llms.txt`, or anonymous metadata
 2. Preview/livePreview still pointing at `/posts` after IA move
-3. Missing Media `alt` allowing empty accessible featured images
-4. Nav hash links breaking when Blog is added as a path route
+3. Hand-rolled `seo` group added beside the SEO plugin (forbidden)
+4. Missing Media `alt` on featured/`meta.image`
 5. Absolute URL wrong host in OG/canonical/sitemap on preview vs prod
+6. Docs claiming `llms.txt` improves Google rankings
 
 ## Requirements → tasks
 
@@ -80,9 +93,9 @@ Do **not** invent Semrush/Firecrawl/Payload SEO citations here. Do **not** treat
 |-------------|-------|
 | REQ-001 Canonical `/blog` IA + nav | T2, T3 |
 | REQ-002 Published-only + preview | T2, T7 |
-| REQ-003 Schema + Media | T1 |
+| REQ-003 Schema + SEO Plugin + Media | T1 |
 | REQ-004 Metadata | T4 |
-| REQ-005 JSON-LD | T4 |
+| REQ-005 JSON-LD (Google) | T4 |
 | REQ-006 Sitemap + robots | T5 |
 | REQ-007 llms.txt | T6 |
 | REQ-008 List UX | T3 |
@@ -92,107 +105,102 @@ Do **not** invent Semrush/Firecrawl/Payload SEO citations here. Do **not** treat
 ## File map (expected)
 
 | Path | Responsibility |
-|----------------------|
+|------|----------------|
 | `collections/Media.ts` (create) | Upload collection with required `alt` |
-| `collections/Posts.ts` | New fields; preview URLs → `/blog/...`; register Media if needed |
-| `payload.config.ts` | Register Media |
-| `lib/posts-public.ts` / `lib/posts.ts` | DTO mapping: excerpt, publishedAt, seo, tags, images, agentSummary; sort `-publishedAt` |
-| `lib/blog-seo.ts` or similar (create) | Metadata fallbacks + JSON-LD builder (pure) |
-| `lib/blog-discovery.ts` or similar (create) | Sitemap entries + llms.txt body builder (pure) |
-| `app/(frontend)/blog/page.tsx` (create) | Index |
-| `app/(frontend)/blog/[slug]/page.tsx` (create) | Detail + metadata + JSON-LD |
-| `app/(frontend)/posts/**` | Replace with redirects **or** delete + `next.config` redirects |
+| `collections/Posts.ts` | excerpt, publishedAt, tags, agentSummary, featuredImage; preview → `/blog/...` |
+| `payload.config.ts` | Register Media; configure `@payloadcms/plugin-seo` for Posts |
+| `lib/posts-public.ts` / `lib/posts.ts` | DTO mapping incl. `meta`, publishedAt, images; sort `-publishedAt` |
+| `lib/blog-seo.ts` (create) | `generateMetadata` helpers from `meta.*` + Google BlogPosting JSON-LD (pure) |
+| `lib/blog-discovery.ts` (create) | Sitemap entries + llmstxt.org body builder (pure) |
+| `app/(frontend)/blog/page.tsx` | Index |
+| `app/(frontend)/blog/[slug]/page.tsx` | Detail + metadata + JSON-LD |
+| `app/(frontend)/posts/**` | Redirects to `/blog` (or next.config redirects) |
 | `app/(frontend)/sitemap.ts` / `robots.ts` | Discovery |
-| `app/(frontend)/llms.txt/route.ts` (or `llms.txt/route.ts`) | AEO text |
-| `config/portfolio.ts` | Add Blog nav item |
-| `components/navigation.tsx` | Only if path-nav behavior needs a fix for non-hash items from inner pages |
+| `app/(frontend)/llms.txt/route.ts` | AEO text |
+| `config/portfolio.ts` | Blog nav item |
+| `components/navigation.tsx` | Only if path-nav needs a fix |
 | `lib/__tests__/*` | Mapper / SEO / discovery / redirect tests |
-| create-article / content-ops doc touch | Mention new fields (REQ-009) |
+| create-article / content-ops touch | Mention `meta` + new fields (REQ-009) |
 
 ---
 
-### T1 — Media + Posts schema enrichment (REQ-003)
+### T1 — Media + SEO Plugin + Posts fields (REQ-003)
 
-**Files:** create `collections/Media.ts`; modify `collections/Posts.ts`, `payload.config.ts`; regenerate `payload-types` per project norm.
+**Files:** create `collections/Media.ts`; modify `collections/Posts.ts`, `payload.config.ts`; add `@payloadcms/plugin-seo` (pin to Payload major); regenerate types.
 
 **Interfaces:**
-- Produces: Post fields `excerpt`, `publishedAt`, `seo{title,description,ogImage}`, `tags`, `agentSummary`, `featuredImage`; Media with `alt: string` required.
+- Produces: Media with required `alt`; Posts `excerpt`, `publishedAt`, `tags`, `agentSummary`, `featuredImage`; plugin `meta{title,description,image}` on Posts.
+- Does **not** produce a hand-rolled `seo` group.
 
-- [ ] Add Media collection (alt required); register in payload config
-- [ ] Add Posts fields per spec table; keep drafts/versions/schedulePublish
-- [ ] Ensure admin default columns include `publishedAt` / `_status`
-- [ ] Commit: `feat(cms): enrich Posts schema and add Media`
+- [ ] Add Media (alt required); register in payload config
+- [ ] Install/configure `@payloadcms/plugin-seo` for `posts` per [plugin docs](https://payloadcms.com/docs/plugins/seo)
+- [ ] Add Posts fields (excerpt, publishedAt, tags, agentSummary, featuredImage); keep drafts/versions/schedulePublish
+- [ ] Admin columns include `publishedAt` / `_status`
+- [ ] Commit: `feat(cms): Media, SEO plugin, and Posts publish fields`
 
-**Verify:** Admin can open Posts and see new fields; `pnpm typecheck` aware of types (or follow existing generate step).
+**Verify:** Admin shows plugin `meta` + new fields; typecheck green.
 
 ---
 
 ### T2 — `/blog` routes, redirects, preview retarget (REQ-001, REQ-002, REQ-010)
 
-**Files:** create `app/(frontend)/blog/**`; modify or replace `app/(frontend)/posts/**`; `collections/Posts.ts` preview/livePreview; possibly `next.config.ts` redirects; `app/(frontend)/next/preview/route.ts` if path-sensitive.
+**Sources:** site-platform-plan §4; Payload Preview.
 
-**Interfaces:**
-- Consumes: existing `getPostBySlug` / `getPublishedPosts`
-- Produces: public URLs under `/blog`; 308/301 from `/posts`
-
-- [ ] Implement `/blog` and `/blog/[slug]` using existing data helpers (update helpers if DTO widened)
-- [ ] Add permanent redirects `/posts` → `/blog`, `/posts/[slug]` → `/blog/[slug]`
+- [ ] Implement `/blog` and `/blog/[slug]` using widened helpers
+- [ ] Permanent redirects `/posts` → `/blog`, `/posts/[slug]` → `/blog/[slug]`
 - [ ] Point livePreview + preview `path` to `/blog/${slug}`
 - [ ] Commit: `feat(blog): canonical /blog routes with /posts redirects`
-
-**Verify:** Manual or test — `/posts/hello` redirects; draft preview path uses `/blog/...`.
 
 ---
 
 ### T3 — Nav + list/detail presentation (REQ-001, REQ-008)
 
-**Files:** `config/portfolio.ts`; blog pages; navigation if needed.
-
 - [ ] Add `{ name: "Blog", href: "/blog" }` to primary nav
-- [ ] Index shows title, excerpt, publishedAt; detail shows date + tags if present; featured image optional
-- [ ] Confirm nav works from homepage and from `/blog` (hash vs path)
+- [ ] Index: title, excerpt, publishedAt; detail: date + tags; optional featured image
+- [ ] Confirm nav from homepage and `/blog` (hash vs path)
 - [ ] Commit: `feat(blog): nav link and enriched list/detail UI`
 
 ---
 
 ### T4 — Metadata + JSON-LD (REQ-004, REQ-005)
 
-**Files:** create pure helper module; wire `generateMetadata` on blog pages; JSON-LD script on detail.
+**Sources:** Next.js generateMetadata/OG; Payload SEO `meta.*`; Google BlogPosting (**primary**).
 
 **Interfaces:**
-- Produces: `buildPostMetadata(post, siteUrl)`, `buildBlogPostingJsonLd(post, siteUrl)`
+- Produces: `buildPostMetadata(post, siteUrl)`, `buildBlogPostingJsonLd(post, siteUrl)` reading plugin `meta` + fallbacks.
 
-- [ ] Write failing Vitest for fallbacks (seo → excerpt → title-based description)
-- [ ] Implement helpers; wire into `/blog` and `/blog/[slug]`
-- [ ] Emit BlogPosting JSON-LD on detail
-- [ ] Commit: `feat(blog): per-post metadata and BlogPosting JSON-LD`
+- [ ] Failing Vitest: `meta` → excerpt → title-based description; include `dateModified` when `updatedAt` present
+- [ ] Implement helpers; wire `generateMetadata` on `/blog` and `/blog/[slug]`
+- [ ] Emit BlogPosting JSON-LD per Google recommended props
+- [ ] Commit: `feat(blog): metadata from SEO plugin and BlogPosting JSON-LD`
 
 ---
 
 ### T5 — Sitemap + robots (REQ-006)
 
-**Files:** `app/(frontend)/sitemap.ts`, `app/(frontend)/robots.ts`; discovery helper.
+**Sources:** Next.js sitemap/robots; Payload dynamic sitemap guide (published-only where).
 
-- [ ] Tests: draft slugs excluded; `/blog` + published slugs included
-- [ ] Implement sitemap + robots referencing sitemap URL
+- [ ] Tests: drafts excluded; `/blog` + published slugs included
+- [ ] Implement `sitemap.ts` + `robots.ts`
 - [ ] Commit: `feat(seo): sitemap and robots for blog`
 
 ---
 
 ### T6 — llms.txt (REQ-007)
 
-**Files:** route handler + discovery helper.
+**Sources:** llmstxt.org; Google AI optimization guide (document ignore-for-ranking); no Firecrawl runtime.
 
-- [ ] Tests: empty posts → still 200 body with identity; with posts → includes summaries when set
+- [ ] Tests: empty posts → valid llmstxt.org-shaped body; with posts → summaries when set
 - [ ] Implement `GET /llms.txt`
-- [ ] Commit: `feat(aeo): add llms.txt for blog discovery`
+- [ ] Document in code comment or content-ops note: Google Search ignores llms.txt for ranking/visibility; file is for agents
+- [ ] Commit: `feat(aeo): add llms.txt for agent discovery`
 
 ---
 
 ### T7 — Tests, docs, verify (REQ-009, REQ-010)
 
-- [ ] Complete Vitest coverage listed in spec test seams
-- [ ] Touch create-article / content-ops notes for new SEO/AEO fields (human checklist)
+- [ ] Complete Vitest seams from living spec
+- [ ] Update create-article / content-ops notes for plugin `meta` + new fields
 - [ ] Run `pnpm verify`
 - [ ] Commit: `test(blog): cover publish-gap helpers and verify`
 
@@ -200,15 +208,15 @@ Do **not** invent Semrush/Firecrawl/Payload SEO citations here. Do **not** treat
 
 ### T8 — Separate review pass (VERIFY)
 
-- [ ] Refute against each REQ; check Review Focus items
-- [ ] Confirm no inquiry/motion/AI scope creep
+- [ ] Refute against each REQ + approved sources table
+- [ ] Confirm no inquiry/motion/AI/Projects-SEO scope creep; no Firecrawl dep; no hand-rolled `seo` group
 - [ ] Hand off for Rhyguy preview check before prod publish ops
 
 ## Handoff / Progress
 
 | Field | Value |
 |-------|-------|
-| Phase | Plan drafted — **awaiting source-report + plan approval** |
-| Next REQ | After sources approved → resync plan/spec → then T1 |
-| Git | Branch `cursor/blog-publish-gaps-1478` / PR #80 (docs-only); implement only after clear |
-| Blockers | (1) Rhyguy approval of `docs/blog-seo-aeo-sources.md`; (2) IA default `/blog`; (3) living spec + this plan |
+| Phase | **Resynced after source approval** — awaiting Rhyguy **plan approval** |
+| Next | Explicit plan approval → then `/implement-spec` (T1) |
+| Git | Branch `cursor/blog-publish-gaps-1478` / PR #80 (docs-only) |
+| Blockers | Rhyguy approval of this resynced plan (sources already approved) |
