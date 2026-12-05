@@ -31,7 +31,7 @@ isProject: false
 
 # Blog publish gaps — Implementation Plan
 
-> **For agentic workers:** Do **not** start until Rhyguy approves the living spec + this plan. Then use `/implement-spec`. Prefer task-by-task commits on a `cursor/*` or `feat/*` branch cut from **`dev`**.
+> **For agentic workers:** Do **not** start until Rhyguy approves (1) the SEO/AEO **source report**, (2) the living spec, and (3) this plan. Then use `/implement-spec`. Prefer task-by-task commits on a `cursor/*` or `feat/*` branch cut from **`dev`**.
 
 **Goal:** Make the CMS blog publicly publish-ready (SEO, AEO, enriched Posts, `/blog` IA).
 
@@ -42,6 +42,18 @@ isProject: false
 **Spec:** [`.cursor/docs/specs/blog-publish-gaps.md`](../docs/specs/blog-publish-gaps.md)
 
 **User-visible plan mirror:** Project store `docs/blog-publish-gaps-plan.md`
+
+## Sources (pending approval)
+
+**Status:** Not locked. Rhyguy asked for SEO/AEO source research (skills, Payload docs, Firecrawl, Semrush) **before** those inputs are locked into this plan.
+
+| Item | State |
+|------|--------|
+| Source report (draft by sibling worker) | Project store `docs/blog-seo-aeo-sources.md` — **awaiting Rhyguy approval** |
+| Citations in this plan / living spec | **None claimed as approved** from Firecrawl, Semrush, or Payload SEO docs |
+| Plan sync after approval | Re-run plan/spec update: fold approved sources into REQs/tasks; replace this section with an approved sources list + links |
+
+Do **not** invent Semrush/Firecrawl/Payload SEO citations here. Do **not** treat readiness assessment or site-platform-plan alone as substitute research approval. SEO/AEO REQs (metadata, JSON-LD, sitemap/robots, `llms.txt`, schema fields) remain provisional until the source report is approved and this plan is resynced.
 
 ## Global Constraints
 
@@ -196,7 +208,7 @@ isProject: false
 
 | Field | Value |
 |-------|-------|
-| Phase | Plan drafted — **awaiting approval** |
-| Next REQ | T1 after approval |
-| Git | Branch `cursor/blog-publish-gaps-1478` (docs-only PR); implement on fresh/follow-up commits only after clear |
-| Blockers | Rhyguy approval of IA default (`/blog`) and this plan |
+| Phase | Plan drafted — **awaiting source-report + plan approval** |
+| Next REQ | After sources approved → resync plan/spec → then T1 |
+| Git | Branch `cursor/blog-publish-gaps-1478` / PR #80 (docs-only); implement only after clear |
+| Blockers | (1) Rhyguy approval of `docs/blog-seo-aeo-sources.md`; (2) IA default `/blog`; (3) living spec + this plan |

@@ -1,11 +1,19 @@
 # Blog publish gaps — Living Spec
 
-**Status:** Draft — awaiting Rhyguy approval before `/implement-spec`  
+**Status:** Draft — awaiting SEO/AEO **source-report approval** + living-spec/plan approval before `/implement-spec`  
 **Size:** Medium (brownfield; multi-route + schema + discovery)  
 **Mode:** Requirements-First  
-**Companions:** Project store `docs/blog-publish-readiness.md` (assessment), `docs/site-platform-plan.md` (target IA/CMS), repo [`.cursor/docs/specs/payload-cms.md`](./payload-cms.md) (foundation — Now slice done)
+**Companions:** Project store `docs/blog-publish-readiness.md` (assessment), `docs/site-platform-plan.md` (target IA/CMS), repo [`.cursor/docs/specs/payload-cms.md`](./payload-cms.md) (foundation — Now slice done), Project store `docs/blog-seo-aeo-sources.md` (**sources — pending approval**)
 
 > User-visible mirrors: Project store `docs/blog-publish-gaps-spec.md` and `docs/blog-publish-gaps-plan.md`.
+
+## Sources (pending approval)
+
+Rhyguy requested SEO/AEO source research (skills, Payload docs, Firecrawl, Semrush) before locking those into the plan. A sibling worker drafts Project store `docs/blog-seo-aeo-sources.md` for his approval.
+
+- **Do not** treat Firecrawl, Semrush, or Payload SEO documentation as approved inputs until that report is accepted.
+- **Do not** invent citations. This living spec’s SEO/AEO REQs are **provisional** and will be resynced after source approval.
+- Gate: `/implement-spec` only after sources + this spec + `.cursor/plans/blog-publish-gaps.plan.md` are approved.
 
 ## Outcome
 
@@ -162,8 +170,9 @@ Optional implementation ordering still prefers a **thin first verify**: schema +
 1. ~~`/blog` vs `/posts`~~ → **Default A: `/blog` canonical** (override before implement if desired).
 2. Canonical absolute site URL for metadata/sitemap (`NEXT_PUBLIC_SERVER_URL` / Vercel URL) — confirm env already used by preview helpers; implementer reuses `getServerURL()` or documented equivalent.
 3. Nav label spelling: **Blog** (default) vs “Writing” — default **Blog**.
+4. **SEO/AEO sources** — pending approval of `docs/blog-seo-aeo-sources.md`; may change REQ detail for metadata/JSON-LD/`llms.txt`/schema after resync.
 
 ## Handoff
 
-- **Next step after approval:** `/implement-spec` against `.cursor/plans/blog-publish-gaps.plan.md`
-- **Do not implement** until Rhyguy approves this living spec + plan.
+- **Next step:** Rhyguy approves source report → resync this spec + plan → then approval for `/implement-spec`
+- **Do not implement** until sources, living spec, and plan are all approved.
