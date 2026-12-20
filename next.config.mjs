@@ -11,6 +11,12 @@ const nextConfig = {
   },
   // Ensure native libsql resolves on Vercel (Payload db-sqlite).
   serverExternalPackages: ['libsql', '@libsql/client'],
+  async redirects() {
+    return [
+      { source: '/posts', destination: '/blog', permanent: true },
+      { source: '/posts/:slug', destination: '/blog/:slug', permanent: true },
+    ]
+  },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],

@@ -32,7 +32,7 @@ export function buildPreviewRedirectPath(
 
   switch (collection) {
     case 'posts':
-      return `/posts/${slug}`
+      return `/blog/${slug}`
     case 'projects':
       return `/projects/${slug}`
     default:

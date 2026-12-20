@@ -24,6 +24,9 @@ yarn-error.log*
 payload.db
 payload.db-*
 
+# Payload local uploads
+/media
+
 # vercel
 .vercel
 

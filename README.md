@@ -15,7 +15,7 @@ cp .env.example .env   # set PAYLOAD_SECRET to a long random string
 pnpm dev
 # Site:  http://localhost:3000
 # Admin: http://localhost:3000/admin  (create the first user immediately)
-# Posts: http://localhost:3000/posts
+# Blog: http://localhost:3000/blog
 ```
 
 Requires Node.js `^22.23.5` and pnpm.
@@ -23,7 +23,7 @@ Requires Node.js `^22.23.5` and pnpm.
 ## Features
 
 - **Payload CMS**: Posts, Projects, and Skills editable at `/admin`
-- **Public posts**: `/posts` and `/posts/[slug]` via Payload Local API
+- **Public blog**: `/blog` and `/blog/[slug]` via Payload Local API (`/posts` redirects)
 - **Portfolio homepage**: Still driven by `config/portfolio.ts` (filters included) until the Next cutover
 - **Active section navigation**: Scroll-based highlighting
 - **Project filtering**: Multi-dimensional filters over portfolio config data

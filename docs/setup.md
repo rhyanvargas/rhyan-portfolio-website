@@ -65,7 +65,7 @@ pnpm dev
 
 - Site: [http://localhost:3000](http://localhost:3000)
 - Admin: [http://localhost:3000/admin](http://localhost:3000/admin) — create the **first user immediately** on a fresh database (registration is open only while no users exist)
-- Posts: [http://localhost:3000/posts](http://localhost:3000/posts)
+- Blog: [http://localhost:3000/blog](http://localhost:3000/blog)
 
 Optional seed (Skill + Project + published Post) after env is set:
 

@@ -1,11 +1,13 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { vercelPostgresAdapter } from '@payloadcms/db-vercel-postgres'
+import { seoPlugin } from '@payloadcms/plugin-seo'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { config as loadEnv } from 'dotenv'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { Media } from './collections/Media'
 import { Posts } from './collections/Posts'
 import { Projects } from './collections/Projects'
 import { Skills } from './collections/Skills'
@@ -95,7 +97,22 @@ export default buildConfig({
       ],
     },
   },
-  collections: [Users, Posts, Technologies, Skills, Projects],
+  collections: [Users, Media, Posts, Technologies, Skills, Projects],
+  plugins: [
+    seoPlugin({
+      collections: ['posts'],
+      uploadsCollection: 'media',
+      generateTitle: ({ doc }) =>
+        typeof doc?.title === 'string' ? doc.title : '',
+      generateDescription: ({ doc }) =>
+        typeof doc?.excerpt === 'string' ? doc.excerpt : '',
+      generateImage: ({ doc }) => doc?.featuredImage,
+      generateURL: ({ doc }) => {
+        const slug = typeof doc?.slug === 'string' ? doc.slug : ''
+        return slug ? `${getServerURL()}/blog/${slug}` : getServerURL()
+      },
+    }),
+  ],
   // Allow both apex and www so cookie auth works on either production host.
   csrf: getCsrfOrigins(serverURL),
   editor: lexicalEditor(),

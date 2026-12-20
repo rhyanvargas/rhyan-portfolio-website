@@ -4,28 +4,28 @@ overview: "Close SEO/AEO/schema/IA gaps so Payload posts publish on /blog using 
 todos:
   - id: T1
     content: "REQ-003 — Media + @payloadcms/plugin-seo on Posts; excerpt, publishedAt, tags, agentSummary, featuredImage"
-    status: pending
+    status: completed
   - id: T2
     content: "REQ-001/002/010 — Move public routes to /blog; redirects from /posts; retarget preview URLs"
-    status: pending
+    status: completed
   - id: T3
     content: "REQ-001/008 — Nav Blog link + list/detail UI using excerpt and publishedAt"
-    status: pending
+    status: completed
   - id: T4
     content: "REQ-004/005 — generateMetadata from meta.* + Google BlogPosting JSON-LD on /blog pages"
-    status: pending
+    status: completed
   - id: T5
     content: "REQ-006 — Next sitemap.ts + robots.ts for published blog URLs only"
-    status: pending
+    status: completed
   - id: T6
     content: "REQ-007 — /llms.txt (llmstxt.org); document Google ignores for ranking; no Firecrawl runtime"
-    status: pending
+    status: completed
   - id: T7
     content: "REQ-009/010 — Vitest for mappers/where/sitemap/llms/redirects; create-article field notes; pnpm verify"
-    status: pending
+    status: completed
   - id: T8
     content: "VERIFY/REVIEW — refute vs living spec + approved sources; no implement claim without verify"
-    status: pending
+    status: completed
 isProject: false
 ---
 
@@ -132,11 +132,11 @@ Reuse the **same** `@payloadcms/plugin-seo` config + Next `generateMetadata` + s
 - Produces: Media with required `alt`; Posts `excerpt`, `publishedAt`, `tags`, `agentSummary`, `featuredImage`; plugin `meta{title,description,image}` on Posts.
 - Does **not** produce a hand-rolled `seo` group.
 
-- [ ] Add Media (alt required); register in payload config
-- [ ] Install/configure `@payloadcms/plugin-seo` for `posts` per [plugin docs](https://payloadcms.com/docs/plugins/seo)
-- [ ] Add Posts fields (excerpt, publishedAt, tags, agentSummary, featuredImage); keep drafts/versions/schedulePublish
-- [ ] Admin columns include `publishedAt` / `_status`
-- [ ] Commit: `feat(cms): Media, SEO plugin, and Posts publish fields`
+- [x] Add Media (alt required); register in payload config
+- [x] Install/configure `@payloadcms/plugin-seo` for `posts` per [plugin docs](https://payloadcms.com/docs/plugins/seo)
+- [x] Add Posts fields (excerpt, publishedAt, tags, agentSummary, featuredImage); keep drafts/versions/schedulePublish
+- [x] Admin columns include `publishedAt` / `_status`
+- [x] Commit: `feat(cms): Media, SEO plugin, and Posts publish fields`
 
 **Verify:** Admin shows plugin `meta` + new fields; typecheck green.
 
@@ -146,19 +146,19 @@ Reuse the **same** `@payloadcms/plugin-seo` config + Next `generateMetadata` + s
 
 **Sources:** site-platform-plan §4; Payload Preview.
 
-- [ ] Implement `/blog` and `/blog/[slug]` using widened helpers
-- [ ] Permanent redirects `/posts` → `/blog`, `/posts/[slug]` → `/blog/[slug]`
-- [ ] Point livePreview + preview `path` to `/blog/${slug}`
-- [ ] Commit: `feat(blog): canonical /blog routes with /posts redirects`
+- [x] Implement `/blog` and `/blog/[slug]` using widened helpers
+- [x] Permanent redirects `/posts` → `/blog`, `/posts/[slug]` → `/blog/[slug]`
+- [x] Point livePreview + preview `path` to `/blog/${slug}`
+- [x] Commit: `feat(blog): canonical /blog routes with /posts redirects`
 
 ---
 
 ### T3 — Nav + list/detail presentation (REQ-001, REQ-008)
 
-- [ ] Add `{ name: "Blog", href: "/blog" }` to primary nav
-- [ ] Index: title, excerpt, publishedAt; detail: date + tags; optional featured image
-- [ ] Confirm nav from homepage and `/blog` (hash vs path)
-- [ ] Commit: `feat(blog): nav link and enriched list/detail UI`
+- [x] Add `{ name: "Blog", href: "/blog" }` to primary nav
+- [x] Index: title, excerpt, publishedAt; detail: date + tags; optional featured image
+- [x] Confirm nav from homepage and `/blog` (hash vs path)
+- [x] Commit: `feat(blog): nav link and enriched list/detail UI`
 
 ---
 
@@ -169,10 +169,10 @@ Reuse the **same** `@payloadcms/plugin-seo` config + Next `generateMetadata` + s
 **Interfaces:**
 - Produces: `buildPostMetadata(post, siteUrl)`, `buildBlogPostingJsonLd(post, siteUrl)` reading plugin `meta` + fallbacks.
 
-- [ ] Failing Vitest: `meta` → excerpt → title-based description; include `dateModified` when `updatedAt` present
-- [ ] Implement helpers; wire `generateMetadata` on `/blog` and `/blog/[slug]`
-- [ ] Emit BlogPosting JSON-LD per Google recommended props
-- [ ] Commit: `feat(blog): metadata from SEO plugin and BlogPosting JSON-LD`
+- [x] Failing Vitest: `meta` → excerpt → title-based description; include `dateModified` when `updatedAt` present
+- [x] Implement helpers; wire `generateMetadata` on `/blog` and `/blog/[slug]`
+- [x] Emit BlogPosting JSON-LD per Google recommended props
+- [x] Commit: `feat(blog): metadata from SEO plugin and BlogPosting JSON-LD`
 
 ---
 
@@ -180,9 +180,9 @@ Reuse the **same** `@payloadcms/plugin-seo` config + Next `generateMetadata` + s
 
 **Sources:** Next.js sitemap/robots; Payload dynamic sitemap guide (published-only where).
 
-- [ ] Tests: drafts excluded; `/blog` + published slugs included
-- [ ] Implement `sitemap.ts` + `robots.ts`
-- [ ] Commit: `feat(seo): sitemap and robots for blog`
+- [x] Tests: drafts excluded; `/blog` + published slugs included
+- [x] Implement `sitemap.ts` + `robots.ts`
+- [x] Commit: `feat(seo): sitemap and robots for blog`
 
 ---
 
@@ -190,33 +190,34 @@ Reuse the **same** `@payloadcms/plugin-seo` config + Next `generateMetadata` + s
 
 **Sources:** llmstxt.org; Google AI optimization guide (document ignore-for-ranking); no Firecrawl runtime.
 
-- [ ] Tests: empty posts → valid llmstxt.org-shaped body; with posts → summaries when set
-- [ ] Implement `GET /llms.txt`
-- [ ] Document in code comment or content-ops note: Google Search ignores llms.txt for ranking/visibility; file is for agents
-- [ ] Commit: `feat(aeo): add llms.txt for agent discovery`
+- [x] Tests: empty posts → valid llmstxt.org-shaped body; with posts → summaries when set
+- [x] Implement `GET /llms.txt`
+- [x] Document in code comment or content-ops note: Google Search ignores llms.txt for ranking/visibility; file is for agents
+- [x] Commit: `feat(aeo): add llms.txt for agent discovery`
 
 ---
 
 ### T7 — Tests, docs, verify (REQ-009, REQ-010)
 
-- [ ] Complete Vitest seams from living spec
-- [ ] Update create-article / content-ops notes for plugin `meta` + new fields
-- [ ] Run `pnpm verify`
-- [ ] Commit: `test(blog): cover publish-gap helpers and verify`
+- [x] Complete Vitest seams from living spec
+- [x] Update create-article / content-ops notes for plugin `meta` + new fields
+- [x] Run `pnpm verify`
+- [x] Commit: `test(blog): cover publish-gap helpers and verify`
 
 ---
 
 ### T8 — Separate review pass (VERIFY)
 
-- [ ] Refute against each REQ + approved sources table
-- [ ] Confirm no inquiry/motion/AI/Projects-SEO scope creep; no Firecrawl dep; no hand-rolled `seo` group
-- [ ] Hand off for Rhyguy preview check before prod publish ops
+- [x] Refute against each REQ + approved sources table
+- [x] Confirm no inquiry/motion/AI/Projects-SEO scope creep; no Firecrawl dep; no hand-rolled `seo` group
+- [x] Hand off for Rhyguy preview check before prod publish ops
 
 ## Handoff / Progress
 
 | Field | Value |
 |-------|-------|
-| Phase | **Resynced after source approval** — awaiting Rhyguy **plan approval** |
-| Next | Explicit plan approval → then `/implement-spec` (T1) |
-| Git | Branch `cursor/blog-publish-gaps-1478` / PR #80 (docs-only) |
-| Blockers | Rhyguy approval of this resynced plan (sources already approved) |
+| Phase | **Implemented** on `cursor/blog-publish-gaps-31f7` — `pnpm verify` green |
+| Done | T1–T8: Media + SEO plugin, `/blog` IA, nav/list UI, metadata/JSON-LD, sitemap/robots, `llms.txt`, tests/docs |
+| Next | Separate `/review`; preview-deploy check in `/admin`; do not publish until a human-approved article exists |
+| Git | Feature branch from `dev`; PR into `dev` |
+| Watchouts | Media files use local `media/` disk (Vercel needs persistent upload storage before relying on images in production). `create-article` skill is on `main`, not this `dev` slice — field notes live in `docs/blog-publish-fields.md`. No article was published. |
