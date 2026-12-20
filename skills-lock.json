@@ -1,95 +1,152 @@
 {
-  "version": 1,
   "skills": {
     "competitive-intelligence": {
-      "source": "anthropics/knowledge-work-plugins",
-      "sourceType": "github",
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "daea956bc8392da35561e753144d755d6596e76931787882f7442065561e65a7",
       "skillPath": "sales/skills/competitive-intelligence/SKILL.md",
-      "computedHash": "ee846876209be49232326f993ce4659f170748dc43c5ab6d7cb8c60ba3d4dcbc"
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
     },
     "continuous-discovery": {
-      "source": "wondelai/skills",
-      "sourceType": "github",
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "de299e8efddb67d988630fdc6296a881f344dcb14d65c52ace0d4d3876f527b7",
       "skillPath": "continuous-discovery/SKILL.md",
-      "computedHash": "a3142ce0cfd6bb095fb351de65c984e82fd0d61217b31c0e10f7f432b3452bd0"
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "create-article": {
+      "commit": "c357f6c9b8cbc6763c1e7f23a9d3585d6f43e7ba",
+      "computedHash": "f3aa80f8a55474eb356d5c90a09065a47957d74bfca3e91569ef38bf6ed77acc",
+      "skillPath": "skills/create-article/SKILL.md",
+      "source": "rhyanvargas/agentic-development-starter-kit",
+      "sourceType": "github"
     },
     "devops-strategy-facilitator": {
-      "source": "rhyanvargas/agentic-development-starter-kit",
-      "sourceType": "github",
+      "commit": "c357f6c9b8cbc6763c1e7f23a9d3585d6f43e7ba",
+      "computedHash": "74c7fd27d704fe9a244f4531c593161f3773a644649831f147a926d039c9b524",
       "skillPath": "skills/devops-strategy-facilitator/SKILL.md",
-      "computedHash": "6ff6745cce92a5003f8652b632b65ef69d2a9c3f1d13b34e9bfdfa8866571338"
+      "source": "rhyanvargas/agentic-development-starter-kit",
+      "sourceType": "github"
+    },
+    "fde-kit": {
+      "commit": "3095b2e66082ef66c530012dc8c45411f59f186c",
+      "computedHash": "1fb101fdb1bfff5d0cd574abc806b4b3c1db6acc5f5bfce2c03dccd872431e70",
+      "skillPath": "skills/fde-kit/SKILL.md",
+      "source": "rhyanvargas/agentic-development-starter-kit",
+      "sourceType": "github"
     },
     "inspired-product": {
-      "source": "wondelai/skills",
-      "sourceType": "github",
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "024c28328e419b8860b28f5fd3677b6d2c749efac08719a8a3edec60fc586486",
       "skillPath": "inspired-product/SKILL.md",
-      "computedHash": "e334c58c654e3bd073d79febda635f3d8170c42da047b20e2c3d8b2987d1ab24"
+      "source": "wondelai/skills",
+      "sourceType": "github"
     },
     "jobs-to-be-done": {
-      "source": "wondelai/skills",
-      "sourceType": "github",
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "b7a45465507c0da0ebe2ce34229addc1bf6e37a871b4a27c4aee53838c556a33",
       "skillPath": "jobs-to-be-done/SKILL.md",
-      "computedHash": "d4ec70d690ae20b80664066a55964a9834e4d8134f5812ba6b7fb9104ea7c3b7"
+      "source": "wondelai/skills",
+      "sourceType": "github"
     },
     "mom-test": {
-      "source": "wondelai/skills",
-      "sourceType": "github",
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "ab98b37deb30820d9c8486c7f5fc88db64040ccd90e2a567cca29655514a5bb7",
       "skillPath": "mom-test/SKILL.md",
-      "computedHash": "36edab4caab6a1ea4370274c7acaa59d14490408c0bac2eb6909916ec265d3c3"
+      "source": "wondelai/skills",
+      "sourceType": "github"
     },
     "prioritization-advisor": {
-      "source": "deanpeters/product-manager-skills",
-      "sourceType": "github",
+      "commit": "222e27f4101d38146583874a92720593679dd809",
+      "computedHash": "26d6266d872ff1be08b37a7f299bfd25be86ba9cc6844273e2e819c7fe35a732",
       "skillPath": "skills/prioritization-advisor/SKILL.md",
-      "computedHash": "4d8b75281e4a78094750dc8bd6bf7ce3a96ef4f2447105648e6f76ebfd4167f5"
+      "source": "deanpeters/product-manager-skills",
+      "sourceType": "github"
     },
     "product-strategy-session": {
-      "source": "deanpeters/product-manager-skills",
-      "sourceType": "github",
+      "commit": "222e27f4101d38146583874a92720593679dd809",
+      "computedHash": "c3c4ef778f14196a97e40adfe8096937f13613970f3f74ef36ee93f33b6cd034",
       "skillPath": "skills/product-strategy-session/SKILL.md",
-      "computedHash": "647969e52a9098b62da19e767e87ea03454c0387bbead9c4ac299d27293bfe72"
+      "source": "deanpeters/product-manager-skills",
+      "sourceType": "github"
+    },
+    "pull-request-authoring": {
+      "commit": "c357f6c9b8cbc6763c1e7f23a9d3585d6f43e7ba",
+      "computedHash": "c72c15a7a67421dfe6296fa5df34ea51c3fd14a1f96d7cf99a3c9017c93b67df",
+      "skillPath": "skills/pull-request-authoring/SKILL.md",
+      "source": "rhyanvargas/agentic-development-starter-kit",
+      "sourceType": "github"
+    },
+    "readme-authoring": {
+      "commit": "c357f6c9b8cbc6763c1e7f23a9d3585d6f43e7ba",
+      "computedHash": "a395b0001e3ef6c140a18cbbcf3e50939e56c7a925f5ed675c94367597c16bd6",
+      "skillPath": "skills/readme-authoring/SKILL.md",
+      "source": "rhyanvargas/agentic-development-starter-kit",
+      "sourceType": "github"
     },
     "release-automation": {
-      "source": "rhyanvargas/agentic-development-starter-kit",
-      "sourceType": "github",
+      "commit": "c357f6c9b8cbc6763c1e7f23a9d3585d6f43e7ba",
+      "computedHash": "aedc27109bbf86e37e8fb48d8010f320e4664878d20d50b01a581bc3774b6284",
       "skillPath": "skills/release-automation/SKILL.md",
-      "computedHash": "3449692e3bc4efe173fd2845ad01a0a50ebf9601e154a257a8f871a8fdedf8e5"
+      "source": "rhyanvargas/agentic-development-starter-kit",
+      "sourceType": "github"
     },
     "roadmap-planning": {
-      "source": "deanpeters/product-manager-skills",
-      "sourceType": "github",
+      "commit": "222e27f4101d38146583874a92720593679dd809",
+      "computedHash": "a39e1cf17d5592807eaead000228194894dad917a1c067ad82fa5700649a58e9",
       "skillPath": "skills/roadmap-planning/SKILL.md",
-      "computedHash": "c63ba89f7baa716dde0a571f953a3b500270501cc689eab67a48400b96620a5c"
+      "source": "deanpeters/product-manager-skills",
+      "sourceType": "github"
+    },
+    "skill-optimizer": {
+      "commit": "c357f6c9b8cbc6763c1e7f23a9d3585d6f43e7ba",
+      "computedHash": "d26f22b1c7c0f41adb0b4def61fd15d74300e159085f1ac69a982a02429c0e03",
+      "skillPath": "skills/skill-optimizer/SKILL.md",
+      "source": "rhyanvargas/agentic-development-starter-kit",
+      "sourceType": "github"
     },
     "solution-architecture": {
-      "source": "rhyanvargas/agentic-development-starter-kit",
-      "sourceType": "github",
+      "commit": "c357f6c9b8cbc6763c1e7f23a9d3585d6f43e7ba",
+      "computedHash": "5b6234c8b5b7e012a50426398602694ded694d005bb0e709185946020e65881e",
       "skillPath": "skills/solution-architecture/SKILL.md",
-      "computedHash": "de470c340b36d5fcf7b3e1ffa94e967dd432b725eaf06d5142e93842debf646b"
+      "source": "rhyanvargas/agentic-development-starter-kit",
+      "sourceType": "github"
     },
     "spec-driven-workflow": {
-      "source": "rhyanvargas/agentic-development-starter-kit",
-      "sourceType": "github",
+      "commit": "c357f6c9b8cbc6763c1e7f23a9d3585d6f43e7ba",
+      "computedHash": "8278ca64acf6773d8a77802d727a59526d27c33807fc1a6caddd232391224634",
       "skillPath": "skills/spec-driven-workflow/SKILL.md",
-      "computedHash": "7f4b412d7eb7cc61001306db500590e2586a1c5bdca834439e5d2e4242ca753a"
+      "source": "rhyanvargas/agentic-development-starter-kit",
+      "sourceType": "github"
+    },
+    "supply-chain-gate": {
+      "commit": "c357f6c9b8cbc6763c1e7f23a9d3585d6f43e7ba",
+      "computedHash": "957cbb03e7551273afa4cd3aad2b7d81992a6347be6ec6bc37fda88de24f30e6",
+      "skillPath": "skills/supply-chain-gate/SKILL.md",
+      "source": "rhyanvargas/agentic-development-starter-kit",
+      "sourceType": "github"
     },
     "systematic-debugging": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "14693affd1af7c3c480d49856f25f3315dd19c418d9ec554da4890f533825153",
       "skillPath": "skills/systematic-debugging/SKILL.md",
-      "computedHash": "3589907ee34dc8b1b7223a33fac98ab841a9e42f9960ab4433a832f0c6f00be0"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "test-driven-development": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04",
       "skillPath": "skills/test-driven-development/SKILL.md",
-      "computedHash": "3cfe4ebb6fa7288f668d87880d279c8e48f7a92b63415e296857060f5ce22e05"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "writing-plans": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "58676190e2cbcc46fcf09e3046b68bbc9d0ef2d8efad9401ee889005a39384d3",
       "skillPath": "skills/writing-plans/SKILL.md",
-      "computedHash": "c2647b5bf067be353a893e5a39a632cbbeb7ad81e61fa5ae227ece5490029073"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

@@ -1,12 +1,11 @@
 {
   "version": 1,
-  "profile": "delivery",
-  "cursor": "commands",
+  "profile": "skills-only",
+  "cursor": "none",
   "rules": "none",
   "scope": "project",
-  "kitRef": "rhyanvargas/agentic-development-starter-kit@e739e447221150084aa8c263ad487501d0defbad",
+  "kitRef": "rhyanvargas/agentic-development-starter-kit@6ceda292fc6e87252d591c67d495d130a8608ac3",
   "optionalPacks": [
-    "product-value-loop",
-    "engineering-methods"
+    "fde"
   ]
 }
