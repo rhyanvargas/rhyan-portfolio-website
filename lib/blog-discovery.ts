@@ -1,3 +1,4 @@
+import { portfolioConfig } from '@/config/portfolio'
 import { absoluteUrl } from '@/lib/blog-seo'
 
 export type SitemapPostInput = {
@@ -46,4 +47,49 @@ export function buildRobots(siteUrl: string): {
     rules: { userAgent: '*', allow: '/' },
     sitemap: absoluteUrl(siteUrl, '/sitemap.xml'),
   }
+}
+
+export function buildLlmsTxt(input: {
+  siteUrl: string
+  posts: Array<{
+    title: string
+    slug: string
+    agentSummary?: string
+    status?: string | null
+  }>
+}): string {
+  const published = input.posts.filter(
+    (post) => post.slug && post.title && post.status !== 'draft',
+  )
+  const home = absoluteUrl(input.siteUrl, '/')
+  const lines = [
+    `# ${portfolioConfig.personal.firstName} ${portfolioConfig.personal.lastName}`,
+    '',
+    `> ${portfolioConfig.personal.tagline}`,
+    '',
+    `Base URL: ${home}/`,
+    '',
+    '## Site',
+    '',
+    `- [Home](${home}/)`,
+    `- [Blog](${absoluteUrl(input.siteUrl, '/blog')})`,
+    `- [Work](${home}/#work)`,
+    `- [About](${home}/#about)`,
+    '',
+    '## Posts',
+    '',
+  ]
+
+  if (published.length === 0) {
+    lines.push('No published posts yet.')
+  } else {
+    for (const post of published) {
+      const href = absoluteUrl(input.siteUrl, `/blog/${post.slug}`)
+      const note = post.agentSummary?.trim()
+      lines.push(note ? `- [${post.title}](${href}): ${note}` : `- [${post.title}](${href})`)
+    }
+  }
+
+  lines.push('')
+  return lines.join('\n')
 }
