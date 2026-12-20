@@ -1,6 +1,6 @@
 # Blog publish gaps — Living Spec
 
-**Status:** Draft — sources **approved**; awaiting Rhyguy approval of this **resynced** living spec + plan before `/implement-spec`  
+**Status:** Implemented on feature branch — `pnpm verify` green; awaiting preview check and separate `/review`. Do not publish an article from this slice.  
 **Size:** Medium (brownfield; multi-route + schema + discovery)  
 **Mode:** Requirements-First  
 **Companions:** Project store `docs/blog-publish-readiness.md` (assessment), `docs/site-platform-plan.md` (target IA/CMS), `docs/blog-seo-aeo-sources.md` (**approved** sources), repo [`.cursor/docs/specs/payload-cms.md`](./payload-cms.md) (foundation — Now slice done)
@@ -204,5 +204,5 @@ Cross-requirement pass — 2026-12-05 (updated after source approval):
 
 ## Handoff
 
-- **Next step:** Rhyguy reviews this **resynced** living spec + `.cursor/plans/blog-publish-gaps.plan.md` and **explicitly** approves before `/implement-spec`.
-- **Do not implement** until that plan approval.
+- **Next step:** Preview deploy + `/admin` field check; separate `/review`; ops publish only after a human-approved article.
+- **Watchouts:** Local Media disk is not durable on Vercel; production image publish needs persistent upload storage.

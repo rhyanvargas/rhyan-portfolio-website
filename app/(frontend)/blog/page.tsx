@@ -20,7 +20,7 @@ export default async function BlogPage() {
   return (
     <main className="min-h-screen">
       <Navigation />
-      <section className="mx-auto max-w-3xl px-6 py-16">
+      <section className="mx-auto max-w-3xl px-6 pb-16 pt-24">
         <h1 className="text-3xl font-semibold tracking-tight">Blog</h1>
         <p className="mt-2 text-muted-foreground">Writing from Payload.</p>
         {posts.length === 0 ? (

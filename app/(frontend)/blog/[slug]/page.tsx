@@ -55,7 +55,7 @@ export default async function BlogPostPage({ params }: Args) {
         />
       ) : null}
       <Navigation />
-      <article className="mx-auto max-w-3xl px-6 py-16">
+      <article className="mx-auto max-w-3xl px-6 pb-16 pt-24">
         {isDraft ? (
           <p className="mb-4 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 font-mono text-xs text-amber-700 dark:text-amber-300">
             Draft preview — unpublished changes may be visible.

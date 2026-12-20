@@ -45,7 +45,9 @@ export async function getPostBySlug(
     depth: 1,
     limit: 1,
     draft,
-    overrideAccess: false,
+    // Draft mode is enabled only after authenticated /next/preview.
+    // Local API has no request user, so draft reads must override access.
+    overrideAccess: draft,
   })
 
   const doc = result.docs[0]
