@@ -1,11 +1,18 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
+import { buildBlogIndexMetadata } from '@/lib/blog-seo'
 import { formatPublishedDate } from '@/lib/format-date'
 import { getPublishedPosts } from '@/lib/posts'
+import { getServerURL } from '@/lib/preview'
 
 export const dynamic = 'force-dynamic'
+
+export function generateMetadata(): Metadata {
+  return buildBlogIndexMetadata(getServerURL())
+}
 
 export default async function BlogPage() {
   const posts = await getPublishedPosts()

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { draftMode } from 'next/headers'
@@ -7,8 +8,14 @@ import { RichText } from '@payloadcms/richtext-lexical/react'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 import { RefreshRouteOnSave } from '@/components/refresh-route-on-save'
+import {
+  buildBlogPostingJsonLd,
+  buildPostMetadata,
+  serializeJsonLd,
+} from '@/lib/blog-seo'
 import { formatPublishedDate } from '@/lib/format-date'
 import { getPostBySlug } from '@/lib/posts'
+import { getServerURL } from '@/lib/preview'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,6 +23,14 @@ type Args = {
   params: Promise<{
     slug: string
   }>
+}
+
+export async function generateMetadata({ params }: Args): Promise<Metadata> {
+  const { slug } = await params
+  const { isEnabled: isDraft } = await draftMode()
+  const post = await getPostBySlug(slug, { draft: isDraft })
+  if (!post || isDraft) return {}
+  return buildPostMetadata(post, getServerURL())
 }
 
 export default async function BlogPostPage({ params }: Args) {
@@ -28,10 +43,17 @@ export default async function BlogPostPage({ params }: Args) {
   }
 
   const published = formatPublishedDate(post.publishedAt)
+  const jsonLd = !isDraft ? buildBlogPostingJsonLd(post, getServerURL()) : null
 
   return (
     <main className="min-h-screen">
       {isDraft ? <RefreshRouteOnSave /> : null}
+      {jsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+        />
+      ) : null}
       <Navigation />
       <article className="mx-auto max-w-3xl px-6 py-16">
         {isDraft ? (
