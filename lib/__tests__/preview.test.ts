@@ -34,7 +34,7 @@ describe('preview helpers (T8 live preview)', () => {
   })
 
   it('builds a safe redirect path from collection + slug', () => {
-    expect(buildPreviewRedirectPath('posts', 'hello')).toBe('/posts/hello')
+    expect(buildPreviewRedirectPath('posts', 'hello')).toBe('/blog/hello')
     expect(buildPreviewRedirectPath('projects', 'seed-project')).toBe(
       '/projects/seed-project',
     )
@@ -46,7 +46,7 @@ describe('preview helpers (T8 live preview)', () => {
     expect(buildLivePreviewPath('projects', '8p3p-lms-nextjs')).toBe(
       '/projects/8p3p-lms-nextjs',
     )
-    expect(buildLivePreviewPath('posts', 'hello')).toBe('/posts/hello')
+    expect(buildLivePreviewPath('posts', 'hello')).toBe('/blog/hello')
   })
 
   it('prefers the current Vercel preview deployment over NEXT_PUBLIC_SERVER_URL', () => {

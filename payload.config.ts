@@ -109,7 +109,7 @@ export default buildConfig({
       generateImage: ({ doc }) => doc?.featuredImage,
       generateURL: ({ doc }) => {
         const slug = typeof doc?.slug === 'string' ? doc.slug : ''
-        return slug ? `${getServerURL()}/posts/${slug}` : getServerURL()
+        return slug ? `${getServerURL()}/blog/${slug}` : getServerURL()
       },
     }),
   ],

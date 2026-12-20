@@ -2,6 +2,7 @@ import { getPayloadClient } from '@/lib/payload'
 import {
   postBySlugWhere,
   publishedPostsWhere,
+  toPublicPost,
   toPublicPostSummary,
   type PublicPost,
   type PublicPostSummary,
@@ -10,6 +11,7 @@ import {
 export {
   postBySlugWhere,
   publishedPostsWhere,
+  toPublicPost,
   toPublicPostSummary,
   type PublicPost,
   type PublicPostSummary,
@@ -20,8 +22,8 @@ export async function getPublishedPosts(): Promise<PublicPostSummary[]> {
   const result = await payload.find({
     collection: 'posts',
     where: publishedPostsWhere,
-    sort: '-updatedAt',
-    depth: 0,
+    sort: '-publishedAt',
+    depth: 1,
     limit: 100,
     overrideAccess: false,
   })
@@ -40,22 +42,15 @@ export async function getPostBySlug(
   const result = await payload.find({
     collection: 'posts',
     where: postBySlugWhere(slug, draft),
-    depth: 0,
+    depth: 1,
     limit: 1,
     draft,
     overrideAccess: false,
   })
 
   const doc = result.docs[0]
-  if (!doc?.title || !doc.slug) return null
-
-  return {
-    id: doc.id,
-    title: doc.title,
-    slug: doc.slug,
-    updatedAt: doc.updatedAt,
-    content: doc.content,
-  }
+  if (!doc) return null
+  return toPublicPost(doc)
 }
 
 /** @deprecated Prefer getPostBySlug(slug, { draft: false }) */

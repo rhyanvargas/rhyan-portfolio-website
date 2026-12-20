@@ -13,7 +13,7 @@ export const Posts: CollectionConfig = {
         const slug = typeof data?.slug === 'string' ? data.slug : ''
         if (!slug) return null
         // Relative path keeps the admin iframe same-origin (required under Vercel SSO).
-        return `/posts/${slug}`
+        return `/blog/${slug}`
       },
     },
     preview: (doc) => {
@@ -22,7 +22,7 @@ export const Posts: CollectionConfig = {
       const params = new URLSearchParams({
         collection: 'posts',
         slug,
-        path: `/posts/${slug}`,
+        path: `/blog/${slug}`,
         previewSecret: process.env.PREVIEW_SECRET || '',
       })
       return `${getServerURL()}/next/preview?${params.toString()}`
