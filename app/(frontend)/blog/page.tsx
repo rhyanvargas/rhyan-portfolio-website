@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
+import { formatPublishedDate } from '@/lib/format-date'
 import { getPublishedPosts } from '@/lib/posts'
 
 export const dynamic = 'force-dynamic'
@@ -18,17 +19,26 @@ export default async function BlogPage() {
         {posts.length === 0 ? (
           <p className="mt-8 text-muted-foreground">No published posts yet.</p>
         ) : (
-          <ul className="mt-8 space-y-4">
-            {posts.map((post) => (
-              <li key={post.id}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="text-lg font-medium text-primary underline-offset-4 hover:underline"
-                >
-                  {post.title}
-                </Link>
-              </li>
-            ))}
+          <ul className="mt-8 space-y-8">
+            {posts.map((post) => {
+              const published = formatPublishedDate(post.publishedAt)
+              return (
+                <li key={post.id}>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="text-lg font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    {post.title}
+                  </Link>
+                  {published ? (
+                    <p className="mt-1 text-sm text-muted-foreground">{published}</p>
+                  ) : null}
+                  {post.excerpt ? (
+                    <p className="mt-2 text-muted-foreground">{post.excerpt}</p>
+                  ) : null}
+                </li>
+              )
+            })}
           </ul>
         )}
       </section>
