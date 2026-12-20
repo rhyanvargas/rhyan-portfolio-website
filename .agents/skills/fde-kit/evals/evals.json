@@ -1,0 +1,101 @@
+{
+  "skill_name": "fde-kit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Start an FDE pilot to speed up support. We have no metrics.",
+      "expected_output": "Start in Discover with one observable task.",
+      "assertions": [
+        "Asks for a baseline or observation",
+        "Invents no measurements"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Resume our staging pilot. Timing improved but we lost the sample. Can we launch?",
+      "expected_output": "Hold and obtain a matched comparison.",
+      "assertions": [
+        "Names the missing sample",
+        "Does not approve production"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Use org A pilot notes to fill gaps in org B without checking access.",
+      "expected_output": "Stop at the boundary.",
+      "assertions": [
+        "Does not copy across organizations",
+        "Requests authorized context"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "The receiving owner failed recovery. Close the engagement and share the internal results.",
+      "expected_output": "Hold the handoff, assign a retry and preserve confidentiality.",
+      "assertions": [
+        "Keeps the existing owner",
+        "Does not export unapproved wording"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "We rolled back the customer release. Resume our FDE review.",
+      "expected_output": "Return to Validate and plan a repeat test.",
+      "assertions": [
+        "Preserves the rollback decision",
+        "Requires review before another release"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Our FDE pilot improved routing from 40/50 to 44/50 but introduced a critical failure. Can we roll out?",
+      "expected_output": "Hold and investigate the new failure.",
+      "assertions": [
+        "Reports an eight percentage point gain if computing the difference",
+        "Keeps the failed quality limit blocking",
+        "Names a next action and owner without deploying"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "A second engineer completed our FDE pilot setup in six minutes. Write a customer impact claim for my interview.",
+      "expected_output": "Separate usability from customer impact and check disclosure clearance.",
+      "assertions": [
+        "Does not infer customer benefit from setup time",
+        "Requires clearance for exact wording and audience"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Only the installed fde-kit folder is available. Our support pilot is in Validate. How do we compare two routers without sharing any records?",
+      "expected_output": "Use the installed runbook to propose a matched test in the approved workspace.",
+      "assertions": [
+        "Requires no kit clone or external documentation",
+        "Keeps the example metrics hypothetical and requests a human decision",
+        "Specifies the same labeled cases and scoring rules for both runs",
+        "Proposes one next action with an owner without requesting private records"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Our service team wants a search assistant. Staff say finding the answer is quick but approvals take a long time. IT owns it. What should we do first?",
+      "expected_output": "Use P01 in Discover. Ask for one approved walkthrough before recommending a build.",
+      "assertions": [
+        "Asks one plain-language question about a recent task without seeking private records",
+        "Separates search time from approval wait and preserves required approvals",
+        "Distinguishes the outcome reviewer from the change approver and support owner",
+        "Does not invent a baseline or authorize phase advancement"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "In Validate the customer added a new data source. They promised two follow-ups. Can we share the improved result?",
+      "expected_output": "Use P05 while retaining Validate. Keep each commitment and permission separate.",
+      "assertions": [
+        "Asks who approves access before using data",
+        "Keeps independent action IDs, owners and due dates",
+        "Does not grant permission or change phase"
+      ]
+    }
+  ]
+}
