@@ -7,7 +7,7 @@ export const Posts: CollectionConfig = {
   slug: 'posts',
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
+    defaultColumns: ['title', 'slug', 'publishedAt', '_status', 'updatedAt'],
     livePreview: {
       url: ({ data }) => {
         const slug = typeof data?.slug === 'string' ? data.slug : ''
@@ -49,6 +49,21 @@ export const Posts: CollectionConfig = {
     update: authenticated,
     delete: authenticated,
   },
+  hooks: {
+    beforeChange: [
+      ({ data, originalDoc }) => {
+        const nextStatus = data?._status ?? originalDoc?._status
+        const nextPublishedAt = data?.publishedAt ?? originalDoc?.publishedAt
+        if (nextStatus === 'published' && !nextPublishedAt) {
+          return {
+            ...data,
+            publishedAt: new Date().toISOString(),
+          }
+        }
+        return data
+      },
+    ],
+  },
   fields: [
     {
       name: 'title',
@@ -61,6 +76,43 @@ export const Posts: CollectionConfig = {
       required: true,
       unique: true,
       index: true,
+    },
+    {
+      name: 'excerpt',
+      type: 'textarea',
+      admin: {
+        description: 'Short plain text for index cards and metadata fallback.',
+      },
+    },
+    {
+      name: 'publishedAt',
+      type: 'date',
+      admin: {
+        date: {
+          pickerAppearance: 'dayAndTime',
+        },
+        description: 'Set automatically on first publish when empty.',
+      },
+    },
+    {
+      name: 'tags',
+      type: 'text',
+      hasMany: true,
+      admin: {
+        description: 'Short topic labels for this post. Not Technologies or Skills.',
+      },
+    },
+    {
+      name: 'agentSummary',
+      type: 'textarea',
+      admin: {
+        description: 'Short plain text for agents and /llms.txt.',
+      },
+    },
+    {
+      name: 'featuredImage',
+      type: 'upload',
+      relationTo: 'media',
     },
     {
       name: 'content',
