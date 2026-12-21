@@ -1,3 +1,5 @@
+import { readArticleBlock } from '@/lib/article-blocks'
+
 export type ArticleHeading = {
   id: string
   text: string
@@ -53,10 +55,15 @@ export function buildArticleOutline(content: unknown) {
   let section: ArticleSection | undefined
 
   for (const node of nodes) {
-    if (!isRecord(node) || node.type !== 'heading') continue
-    const level = outlineLevel(node.tag)
+    if (!isRecord(node)) continue
+    const block = node.type === 'block' ? readArticleBlock(node) : null
+    const level = block?.title
+      ? 2
+      : node.type === 'heading'
+        ? outlineLevel(node.tag)
+        : null
     if (!level) continue
-    const text = nodeText(node).replace(/\s+/g, ' ').trim()
+    const text = (block?.title ?? nodeText(node)).replace(/\s+/g, ' ').trim()
     if (!text) continue
     const slug =
       text

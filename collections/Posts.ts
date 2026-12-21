@@ -1,5 +1,7 @@
+import { BlocksFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import type { CollectionConfig } from 'payload'
 
+import { articleBlocks } from '@/collections/article-blocks'
 import { authenticated } from '@/lib/payload-access'
 import { getServerURL } from '@/lib/preview'
 
@@ -99,7 +101,8 @@ export const Posts: CollectionConfig = {
       type: 'text',
       hasMany: true,
       admin: {
-        description: 'Short topic labels for this post. Not Technologies or Skills.',
+        description:
+          'Short topic labels for this post. Not Technologies or Skills.',
       },
     },
     {
@@ -118,6 +121,12 @@ export const Posts: CollectionConfig = {
       name: 'content',
       type: 'richText',
       required: true,
+      editor: lexicalEditor({
+        features: ({ defaultFeatures }) => [
+          ...defaultFeatures,
+          BlocksFeature({ blocks: articleBlocks }),
+        ],
+      }),
     },
   ],
 }

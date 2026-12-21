@@ -184,6 +184,77 @@ it('preserves the draft notice without emitting public article structured data',
   expect(screen.getByText('Introduction')).toBeVisible()
 })
 
+it('renders structured blocks in stored order inside the reading column and outline', async () => {
+  post.content.root.children = [
+    heading('h2', 'First'),
+    {
+      type: 'block',
+      fields: {
+        blockType: 'chart',
+        title: 'Adoption',
+        caption: 'Review outcomes',
+        points: [
+          { label: 'Approved', value: 12 },
+          { label: 'Waiting', value: 3 },
+        ],
+      },
+    },
+    {
+      type: 'block',
+      fields: {
+        blockType: 'flow',
+        title: 'Review path',
+        steps: [
+          { label: 'Draft', detail: 'Write the request' },
+          { label: 'Approve', detail: 'Record the decision' },
+        ],
+      },
+    },
+    {
+      type: 'block',
+      fields: {
+        blockType: 'timeline',
+        title: 'Rollout',
+        events: [{ when: 'March', label: 'Pilot', detail: 'One team' }],
+      },
+    },
+    { type: 'block', fields: { blockType: 'quiz', title: 'Hidden quiz' } },
+    heading('h2', 'Last'),
+  ]
+  render(await BlogPostPage({ params: Promise.resolve({ slug: 'article' }) }))
+  const prose = document.querySelector('.blog-prose')
+  expect(prose).not.toBeNull()
+  const headings = within(prose as HTMLElement)
+    .getAllByRole('heading')
+    .map((heading) => heading.textContent)
+  expect(headings).toEqual([
+    'First#',
+    'Adoption#',
+    'Review path#',
+    'Rollout#',
+    'Last#',
+  ])
+  expect(screen.queryByText('Hidden quiz')).toBeNull()
+  expect(screen.queryByText('unknown node')).toBeNull()
+  const approved = screen.getByRole('meter', { name: 'Approved' })
+  expect(approved).toHaveAttribute('aria-valuenow', '12')
+  expect(approved).toHaveAttribute('aria-valuemax', '12')
+  expect(screen.getByText('Review outcomes')).toBeVisible()
+  expect(
+    within(screen.getByRole('list', { name: 'Review path' }))
+      .getAllByRole('listitem')
+      .map((item) => item.textContent),
+  ).toEqual(['DraftWrite the request↓', 'ApproveRecord the decision'])
+  expect(
+    within(screen.getByRole('list', { name: 'Rollout' })).getByRole('time'),
+  ).toHaveTextContent('March')
+  expect(
+    within(screen.getAllByRole('navigation', { name: 'On this page' })[0])
+      .getAllByRole('link')
+      .map((link) => link.textContent),
+  ).toEqual(['First', 'Adoption', 'Review path', 'Rollout', 'Last'])
+})
+
 it('keeps a tagless heading and its following subsection together in the rendered outline', async () => {
   post.content.root.children = [
     heading('h2', 'First'),

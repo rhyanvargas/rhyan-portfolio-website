@@ -82,6 +82,47 @@ it('treats a missing heading tag as its own section so later subsections do not 
   expect(result.headings.get(legacy)?.id).toBe('section-legacy-section')
 })
 
+it('treats a titled visualization as its own section in document order', () => {
+  const chart = {
+    type: 'block',
+    fields: {
+      blockType: 'chart',
+      title: 'Adoption',
+      points: [{ label: 'Approved', value: 2 }],
+    },
+  }
+  const content = {
+    root: {
+      children: [
+        heading('h2', 'First'),
+        chart,
+        heading('h3', 'Detail'),
+        {
+          type: 'block',
+          fields: {
+            blockType: 'flow',
+            title: '   ',
+            steps: [{ label: 'Only step' }],
+          },
+        },
+        heading('h2', 'Last'),
+      ],
+    },
+  }
+  const result = buildArticleOutline(content)
+  expect(result.sections).toEqual([
+    { id: 'section-first', text: 'First', level: 2, children: [] },
+    {
+      id: 'section-adoption',
+      text: 'Adoption',
+      level: 2,
+      children: [{ id: 'section-detail', text: 'Detail', level: 3 }],
+    },
+    { id: 'section-last', text: 'Last', level: 2, children: [] },
+  ])
+  expect(result.headings.get(chart)?.id).toBe('section-adoption')
+})
+
 it('allocates collision-safe fallback IDs and preserves words separated by line breaks', () => {
   const content = {
     root: {

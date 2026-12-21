@@ -281,6 +281,76 @@
     @apply max-w-full overflow-x-auto rounded-md bg-muted p-4;
   }
 
+  .article-block {
+    @apply min-w-0 max-w-full rounded-md border border-border p-4;
+  }
+
+  .article-block > :first-child {
+    margin-top: 0;
+  }
+
+  .article-chart-plot {
+    @apply mt-4 space-y-3;
+  }
+
+  .article-chart-row {
+    @apply grid items-center gap-3 text-sm leading-5;
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) auto;
+  }
+
+  .article-chart-track {
+    @apply h-2 overflow-hidden rounded-full bg-muted;
+  }
+
+  .article-chart-bar {
+    @apply block h-full rounded-full bg-primary dark:bg-accent;
+  }
+
+  .article-block figcaption,
+  .article-flow li p + p,
+  .article-timeline li p + p,
+  .article-timeline time {
+    @apply text-sm leading-5 text-muted-foreground;
+  }
+
+  .article-block figcaption {
+    @apply mt-4;
+  }
+
+  .blog-prose .article-flow,
+  .blog-prose .article-timeline {
+    @apply my-0 list-none ps-0;
+  }
+
+  .blog-prose .article-flow > li,
+  .blog-prose .article-timeline > li {
+    @apply relative list-none border-s border-border ps-4 marker:content-[''];
+  }
+
+  .blog-prose .article-flow > li + li,
+  .blog-prose .article-timeline > li + li {
+    @apply mt-4;
+  }
+
+  .article-flow-next {
+    @apply mt-3 block text-sm leading-none text-muted-foreground;
+  }
+
+  .blog-prose .article-timeline > li::before {
+    content: '';
+    position: absolute;
+    top: 0.4rem;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .article-timeline time {
+    @apply mb-1 block font-mono text-xs;
+  }
+
   .blog-prose .article-heading-link {
     @apply ms-2 inline-block text-[0.7em] font-normal text-muted-foreground no-underline opacity-0 focus-visible:opacity-100;
   }
