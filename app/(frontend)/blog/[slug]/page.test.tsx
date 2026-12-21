@@ -184,11 +184,38 @@ it('preserves the draft notice without emitting public article structured data',
   expect(screen.getByText('Introduction')).toBeVisible()
 })
 
+it('keeps a tagless heading and its following subsection together in the rendered outline', async () => {
+  post.content.root.children = [
+    heading('h2', 'First'),
+    { type: 'heading', children: [{ type: 'text', text: 'Legacy section' }] },
+    heading('h3', 'Legacy detail'),
+    heading('h2', 'Last'),
+  ]
+  render(await BlogPostPage({ params: Promise.resolve({ slug: 'article' }) }))
+  const links = within(
+    screen.getAllByRole('navigation', { name: 'On this page' })[0],
+  ).getAllByRole('link')
+  expect(links.map((link) => link.textContent)).toEqual([
+    'First',
+    'Legacy section',
+    'Legacy detail',
+    'Last',
+  ])
+  expect(document.getElementById('section-legacy-section')?.tagName).toBe('H2')
+  expect(
+    document
+      .getElementById('section-legacy-section')
+      ?.compareDocumentPosition(
+        document.getElementById('section-legacy-detail')!,
+      ),
+  ).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+})
+
 it('renders malformed legacy heading tags as text headings, not arbitrary elements', async () => {
   post.content.root.children = [heading('iframe', 'Old heading')]
   render(await BlogPostPage({ params: Promise.resolve({ slug: 'article' }) }))
   expect(
-    screen.getByRole('heading', { level: 2, name: 'Old heading' }),
+    screen.getByRole('heading', { level: 2, name: /Old heading/ }),
   ).toBeVisible()
   expect(document.querySelector('iframe')).toBeNull()
 })

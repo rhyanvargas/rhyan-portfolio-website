@@ -51,6 +51,37 @@ it('groups only top-level subsections, ignoring quoted headings and orphan H3s i
   expect(result.headings.get(orphan)?.id).toBe('section-orphan')
 })
 
+it('treats a missing heading tag as its own section so later subsections do not attach to the previous one', () => {
+  const legacy = {
+    type: 'heading',
+    children: [{ type: 'text', text: 'Legacy section' }],
+  }
+  const content = {
+    root: {
+      children: [
+        heading('h2', 'First'),
+        legacy,
+        heading('h3', 'Legacy detail'),
+        heading('h2', 'Last'),
+      ],
+    },
+  }
+  const result = buildArticleOutline(content)
+  expect(result.sections).toEqual([
+    { id: 'section-first', text: 'First', level: 2, children: [] },
+    {
+      id: 'section-legacy-section',
+      text: 'Legacy section',
+      level: 2,
+      children: [
+        { id: 'section-legacy-detail', text: 'Legacy detail', level: 3 },
+      ],
+    },
+    { id: 'section-last', text: 'Last', level: 2, children: [] },
+  ])
+  expect(result.headings.get(legacy)?.id).toBe('section-legacy-section')
+})
+
 it('allocates collision-safe fallback IDs and preserves words separated by line breaks', () => {
   const content = {
     root: {

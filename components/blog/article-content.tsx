@@ -3,7 +3,7 @@ import {
   type JSXConvertersFunction,
 } from '@payloadcms/richtext-lexical/react'
 
-import type { ArticleHeading } from '@/lib/article-outline'
+import { renderedHeadingTag, type ArticleHeading } from '@/lib/article-outline'
 
 type Props = {
   content: unknown
@@ -15,14 +15,7 @@ export function ArticleContent({ content, headings }: Props) {
     ...defaultConverters,
     heading: ({ node, nodesToJSX }) => {
       const heading = headings.get(node)
-      // Old articles may contain body H1s. The page title remains the sole H1.
-      const Tag =
-        node.tag === 'h3' ||
-        node.tag === 'h4' ||
-        node.tag === 'h5' ||
-        node.tag === 'h6'
-          ? node.tag
-          : 'h2'
+      const Tag = renderedHeadingTag(node.tag)
       return (
         <Tag
           id={heading?.id}

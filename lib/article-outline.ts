@@ -8,6 +8,24 @@ export type ArticleSection = ArticleHeading & {
   children: ArticleHeading[]
 }
 
+const subordinateTags = ['h3', 'h4', 'h5', 'h6'] as const
+
+export type RenderedHeadingTag = 'h2' | (typeof subordinateTags)[number]
+
+/** The page title is the only H1. Missing or unknown tags render as H2. */
+export function renderedHeadingTag(tag: unknown): RenderedHeadingTag {
+  return subordinateTags.includes(tag as (typeof subordinateTags)[number])
+    ? (tag as RenderedHeadingTag)
+    : 'h2'
+}
+
+export function outlineLevel(tag: unknown): 2 | 3 | null {
+  const rendered = renderedHeadingTag(tag)
+  if (rendered === 'h2') return 2
+  if (rendered === 'h3') return 3
+  return null
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
 }
@@ -36,8 +54,7 @@ export function buildArticleOutline(content: unknown) {
 
   for (const node of nodes) {
     if (!isRecord(node) || node.type !== 'heading') continue
-    const level =
-      node.tag === 'h1' || node.tag === 'h2' ? 2 : node.tag === 'h3' ? 3 : null
+    const level = outlineLevel(node.tag)
     if (!level) continue
     const text = nodeText(node).replace(/\s+/g, ' ').trim()
     if (!text) continue
