@@ -351,6 +351,14 @@
     @apply mb-1 block font-mono text-xs;
   }
 
+  .article-embed-html {
+    @apply mt-4 max-w-full overflow-x-auto;
+  }
+
+  .article-embed-html svg {
+    @apply h-auto max-w-full;
+  }
+
   .blog-prose .article-heading-link {
     @apply ms-2 inline-block text-[0.7em] font-normal text-muted-foreground no-underline opacity-0 focus-visible:opacity-100;
   }

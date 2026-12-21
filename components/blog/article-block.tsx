@@ -88,6 +88,17 @@ export function ArticleBlockView({ heading, node }: Props) {
           </ol>
         </section>
       )
+    case 'embed':
+      return (
+        <figure className="article-block article-embed">
+          <BlockTitle block={block} heading={heading} />
+          <div
+            className="article-embed-html"
+            dangerouslySetInnerHTML={{ __html: block.html }}
+          />
+          {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+        </figure>
+      )
     case 'timeline':
       return (
         <section className="article-block article-timeline-block">

@@ -184,6 +184,33 @@ it('preserves the draft notice without emitting public article structured data',
   expect(screen.getByText('Introduction')).toBeVisible()
 })
 
+it('renders a sanitized animated SVG embed and omits unsafe markup', async () => {
+  post.content.root.children = [
+    heading('h2', 'First'),
+    {
+      type: 'block',
+      fields: {
+        blockType: 'embed',
+        title: 'Review flow',
+        caption: 'Draft then review',
+        html: `<svg viewBox="0 0 120 32" role="img" aria-label="Review flow"><text>Draft</text><animate attributeName="opacity" values="0.4;1" dur="1s" repeatCount="indefinite"></animate></svg><script>window.stolen = true</script><img src="x" onerror="window.stolen = true">`,
+      },
+    },
+    heading('h2', 'Last'),
+  ]
+  render(await BlogPostPage({ params: Promise.resolve({ slug: 'article' }) }))
+  expect(screen.getByRole('img', { name: 'Review flow' })).toBeVisible()
+  expect(screen.getByText('Draft then review')).toBeVisible()
+  expect(document.querySelector('script:not([type])')).toBeNull()
+  expect(document.querySelector('[onerror]')).toBeNull()
+  expect(document.body.innerHTML).not.toContain('stolen')
+  expect(
+    within(screen.getAllByRole('navigation', { name: 'On this page' })[0])
+      .getAllByRole('link')
+      .map((link) => link.textContent),
+  ).toEqual(['First', 'Review flow', 'Last'])
+})
+
 it('renders structured blocks in stored order inside the reading column and outline', async () => {
   post.content.root.children = [
     heading('h2', 'First'),

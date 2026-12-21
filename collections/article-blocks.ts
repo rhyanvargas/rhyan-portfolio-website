@@ -75,4 +75,26 @@ export const articleBlocks: Block[] = [
       },
     ],
   },
+  {
+    slug: 'embed',
+    labels: { singular: 'HTML embed', plural: 'HTML embeds' },
+    fields: [
+      titleField(),
+      {
+        name: 'html',
+        type: 'textarea',
+        required: true,
+        maxLength: 20000,
+        admin: {
+          description:
+            'SVG or HTML snippet. Scripts, event handlers, and unsafe links are removed when the article is rendered. Use SMIL or SVG attributes for animation.',
+        },
+      },
+      {
+        name: 'caption',
+        type: 'textarea',
+        admin: { description: 'Optional note under the embed.' },
+      },
+    ],
+  },
 ]
