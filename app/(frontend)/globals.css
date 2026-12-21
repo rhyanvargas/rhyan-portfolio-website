@@ -125,3 +125,66 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .blog-prose {
+    @apply leading-relaxed sm:text-lg sm:leading-relaxed;
+  }
+
+  .blog-prose > * + * {
+    @apply mt-4;
+  }
+
+  .blog-prose :is(h1, h2, h3, h4, h5, h6) {
+    @apply scroll-mt-20 font-semibold tracking-tight text-balance;
+  }
+
+  .blog-prose > * + :is(h1, h2, h3, h4, h5, h6) {
+    @apply mt-10;
+  }
+
+  .blog-prose :is(h1, h2) {
+    @apply text-2xl sm:text-3xl;
+  }
+
+  .blog-prose h3 {
+    @apply text-xl sm:text-2xl;
+  }
+
+  .blog-prose h4 {
+    @apply text-lg sm:text-xl;
+  }
+
+  .blog-prose a {
+    @apply scroll-mt-20 font-medium text-primary underline underline-offset-4 dark:text-accent;
+    @apply hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current;
+  }
+
+  .blog-prose ul {
+    @apply list-disc ps-6;
+  }
+
+  .blog-prose ol {
+    @apply list-decimal ps-6;
+  }
+
+  .blog-prose li {
+    @apply ps-1 marker:font-semibold marker:text-primary dark:marker:text-accent;
+  }
+
+  .blog-prose li + li {
+    @apply mt-2;
+  }
+
+  .blog-prose blockquote {
+    @apply border-s-2 border-accent ps-4 italic;
+  }
+
+  .blog-prose code {
+    @apply rounded bg-muted px-1 font-mono text-[0.9em];
+  }
+
+  .blog-prose pre {
+    @apply overflow-x-auto rounded-md bg-muted p-4;
+  }
+}

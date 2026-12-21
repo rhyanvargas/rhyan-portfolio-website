@@ -55,18 +55,21 @@ export default async function BlogPostPage({ params }: Args) {
         />
       ) : null}
       <Navigation />
-      <article className="mx-auto max-w-3xl px-6 pb-16 pt-24">
+      <article className="mx-auto max-w-3xl wrap-anywhere px-6 pb-16 pt-24">
         {isDraft ? (
           <p className="mb-4 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 font-mono text-xs text-amber-700 dark:text-amber-300">
             Draft preview — unpublished changes may be visible.
           </p>
         ) : null}
         <p className="mb-6">
-          <Link href="/blog" className="text-sm text-muted-foreground hover:underline">
+          <Link
+            href="/blog"
+            className="scroll-mt-20 text-sm text-muted-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
             ← All posts
           </Link>
         </p>
-        <h1 className="text-4xl font-semibold tracking-tight">{post.title}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{post.title}</h1>
         {published ? (
           <p className="mt-3 text-sm text-muted-foreground">{published}</p>
         ) : null}
@@ -94,9 +97,7 @@ export default async function BlogPostPage({ params }: Args) {
             />
           </div>
         ) : null}
-        <div className="prose prose-neutral dark:prose-invert mt-8 max-w-none">
-          <RichText data={post.content as never} />
-        </div>
+        <RichText className="blog-prose mt-8" data={post.content as never} />
       </article>
       <Footer />
     </main>
