@@ -35,8 +35,8 @@ export default function RootLayout({
 					enableSystem
 					disableTransitionOnChange
 				>
+					{children}
 					<Suspense fallback={null}>
-						{children}
 						<Analytics />
 					</Suspense>
 				</ThemeProvider>
