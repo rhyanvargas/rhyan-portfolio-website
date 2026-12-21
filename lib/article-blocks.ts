@@ -1,4 +1,6 @@
-const blockTypes = ['chart', 'flow', 'timeline'] as const
+import { sanitizeArticleHtml } from '@/lib/sanitize-article-html'
+
+const blockTypes = ['chart', 'flow', 'timeline', 'embed'] as const
 
 export type ArticleBlockType = (typeof blockTypes)[number]
 
@@ -35,6 +37,12 @@ export type ArticleBlock =
       title: string
       events: TimelineEvent[]
     }
+  | {
+      type: 'embed'
+      title: string
+      caption: string
+      html: string
+    }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -42,6 +50,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function text(value: unknown): string {
   return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : ''
+}
+
+function markup(value: unknown): string {
+  return typeof value === 'string' ? value : ''
 }
 
 function rows(value: unknown): Record<string, unknown>[] {
@@ -97,6 +109,11 @@ export function readArticleBlock(node: unknown): ArticleBlock | null {
       })
       if (!title && events.length === 0) return null
       return { type: 'timeline', title, events }
+    }
+    case 'embed': {
+      const html = sanitizeArticleHtml(markup(fields.html))
+      if (!html) return null
+      return { type: 'embed', title, caption: text(fields.caption), html }
     }
     default: {
       const unknown: never = fields.blockType

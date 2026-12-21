@@ -70,6 +70,32 @@ it('keeps chart, flow, and timeline rows in stored order and drops rows that can
   })
 })
 
+it('keeps a titled HTML embed and drops a snippet that sanitizes to nothing', () => {
+  expect(
+    readArticleBlock(
+      block('embed', {
+        title: ' Review flow ',
+        caption: ' Animated ',
+        html: '<svg role="img" aria-label="Review flow"><text>Draft</text></svg>',
+      }),
+    ),
+  ).toEqual({
+    type: 'embed',
+    title: 'Review flow',
+    caption: 'Animated',
+    html: '<svg role="img" aria-label="Review flow"><text>Draft</text></svg>',
+  })
+
+  expect(
+    readArticleBlock(
+      block('embed', {
+        title: 'Unsafe',
+        html: '<script>alert(1)</script>',
+      }),
+    ),
+  ).toBeNull()
+})
+
 it('ignores unknown, empty, and non-block nodes', () => {
   expect(readArticleBlock(block('quiz', { title: 'Nope' }))).toBeNull()
   expect(

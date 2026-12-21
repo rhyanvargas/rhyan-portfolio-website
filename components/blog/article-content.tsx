@@ -40,6 +40,7 @@ export function ArticleContent({ content, headings }: Props) {
       chart: blockConverter(headings),
       flow: blockConverter(headings),
       timeline: blockConverter(headings),
+      embed: blockConverter(headings),
     },
     unknown: () => null,
   })
