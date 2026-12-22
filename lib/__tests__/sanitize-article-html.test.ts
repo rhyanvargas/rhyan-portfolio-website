@@ -38,6 +38,18 @@ it('keeps an animated SVG flowchart and drops scripts, handlers, and unsafe link
   expect(clean).not.toContain('<img ')
 })
 
+it('keeps animateMotion path data so a dot can follow a flowchart line', () => {
+  const clean = sanitizeArticleHtml(`<svg viewBox="0 0 120 24">
+    <circle r="4" fill="yellow">
+      <animateMotion dur="3s" repeatCount="indefinite" path="M8 12 H112"></animateMotion>
+    </circle>
+  </svg>`)
+
+  expect(clean).toContain('<animateMotion')
+  expect(clean).toContain('path="M8 12 H112"')
+  expect(clean).toContain('dur="3s"')
+})
+
 it('keeps an image only when its source is https or a site path', () => {
   expect(
     sanitizeArticleHtml('<img src="https://example.com/flow.png" alt="Flow">'),

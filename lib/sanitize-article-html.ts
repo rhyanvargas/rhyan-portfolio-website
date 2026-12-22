@@ -80,6 +80,7 @@ const svgAttributes = [
   'rx',
   'ry',
   'd',
+  'path',
   'points',
   'dx',
   'dy',
