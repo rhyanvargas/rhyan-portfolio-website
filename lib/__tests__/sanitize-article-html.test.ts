@@ -1,3 +1,5 @@
+import { spawnSync } from 'node:child_process'
+import { resolve } from 'node:path'
 import { expect, it } from 'vitest'
 
 import { sanitizeArticleHtml } from '../sanitize-article-html'
@@ -21,6 +23,7 @@ it('keeps an animated SVG flowchart and drops scripts, handlers, and unsafe link
     <iframe src="https://example.com"></iframe>`)
 
   expect(clean).toContain('<svg')
+  expect(clean).toContain('viewBox')
   expect(clean).toContain('<animate')
   expect(clean).toContain('from="16"')
   expect(clean).toContain('to="0"')
@@ -43,6 +46,38 @@ it('keeps an image only when its source is https or a site path', () => {
     sanitizeArticleHtml('<img src="/media/flow.png" alt="Flow">'),
   ).toContain('/media/flow.png')
   expect(sanitizeArticleHtml('<img src="x" alt="Broken">')).toBe('')
+})
+
+it('sanitizes SVG in Node without loading jsdom', () => {
+  const result = spawnSync(
+    'pnpm',
+    [
+      'exec',
+      'tsx',
+      '-e',
+      `import { createRequire } from 'node:module'
+import { sanitizeArticleHtml } from './lib/sanitize-article-html.ts'
+const clean = sanitizeArticleHtml('<svg viewBox="0 0 8 8"><rect width="8" height="8"></rect></svg>')
+if (!clean.includes('viewBox')) {
+  console.error(clean)
+  process.exit(3)
+}
+const require = createRequire(process.cwd() + '/')
+const leaked = Object.keys(require.cache).filter((id) =>
+  id.includes('/jsdom/') ||
+  id.includes('/isomorphic-dompurify/') ||
+  id.includes('@exodus/bytes') ||
+  id.includes('@exodus+bytes'),
+)
+if (leaked.length > 0) {
+  console.error(leaked.slice(0, 8).join('\\n'))
+  process.exit(2)
+}`,
+    ],
+    { cwd: resolve('.'), encoding: 'utf8' },
+  )
+
+  expect(result.status, result.stderr || result.stdout).toBe(0)
 })
 
 it('returns nothing for empty or oversized snippets', () => {
