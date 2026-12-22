@@ -1,38 +1,118 @@
-import DOMPurify from 'isomorphic-dompurify'
+import sanitizeHtml from 'sanitize-html'
 
 const MAX_HTML_LENGTH = 20000
 
-const animationTags = ['animate', 'animateTransform', 'animateMotion', 'set']
-function isSafeImageSrc(src: string): boolean {
-  return (
-    src.startsWith('https://') || (src.startsWith('/') && !src.startsWith('//'))
-  )
-}
+const svgTags = [
+  'svg',
+  'g',
+  'defs',
+  'desc',
+  'title',
+  'symbol',
+  'use',
+  'path',
+  'rect',
+  'circle',
+  'ellipse',
+  'line',
+  'polyline',
+  'polygon',
+  'text',
+  'tspan',
+  'textPath',
+  'marker',
+  'linearGradient',
+  'radialGradient',
+  'stop',
+  'clipPath',
+  'mask',
+  'pattern',
+  'filter',
+  'feBlend',
+  'feColorMatrix',
+  'feComponentTransfer',
+  'feComposite',
+  'feConvolveMatrix',
+  'feDiffuseLighting',
+  'feDisplacementMap',
+  'feDistantLight',
+  'feDropShadow',
+  'feFlood',
+  'feFuncA',
+  'feFuncB',
+  'feFuncG',
+  'feFuncR',
+  'feGaussianBlur',
+  'feMerge',
+  'feMergeNode',
+  'feMorphology',
+  'feOffset',
+  'fePointLight',
+  'feSpecularLighting',
+  'feSpotLight',
+  'feTile',
+  'feTurbulence',
+  'animate',
+  'animateTransform',
+  'animateMotion',
+  'set',
+]
 
-let hooksReady = false
-
-function allowOnlySafeImages() {
-  if (hooksReady) return
-  hooksReady = true
-  DOMPurify.addHook('uponSanitizeElement', (node, data) => {
-    if (data.tagName !== 'img') return
-    const element = node as {
-      getAttribute?: (name: string) => string | null
-      remove?: () => void
-    }
-    if (!element.getAttribute || !element.remove) return
-    if (!isSafeImageSrc(element.getAttribute('src') ?? '')) element.remove()
-  })
-}
-
-const animationAttributes = [
+const svgAttributes = [
+  'id',
+  'class',
+  'role',
+  'aria-label',
+  'aria-hidden',
+  'viewBox',
+  'xmlns',
+  'width',
+  'height',
+  'x',
+  'y',
+  'x1',
+  'y1',
+  'x2',
+  'y2',
+  'cx',
+  'cy',
+  'r',
+  'rx',
+  'ry',
+  'd',
+  'points',
+  'dx',
+  'dy',
+  'transform',
+  'fill',
+  'stroke',
+  'stroke-width',
+  'stroke-dasharray',
+  'stroke-dashoffset',
+  'stroke-linecap',
+  'stroke-linejoin',
+  'opacity',
+  'fill-opacity',
+  'stroke-opacity',
+  'text-anchor',
+  'dominant-baseline',
+  'font-size',
+  'font-family',
+  'offset',
+  'gradientUnits',
+  'gradientTransform',
+  'spreadMethod',
+  'clip-path',
+  'mask',
+  'marker-start',
+  'marker-mid',
+  'marker-end',
   'attributeName',
   'attributeType',
   'begin',
   'calcMode',
   'dur',
   'end',
-  'fill',
   'from',
   'keyTimes',
   'repeatCount',
@@ -40,7 +120,18 @@ const animationAttributes = [
   'to',
   'type',
   'values',
+  'by',
 ]
+
+function isSafeImageSrc(src: string): boolean {
+  return (
+    src.startsWith('https://') || (src.startsWith('/') && !src.startsWith('//'))
+  )
+}
+
+function isSafeUseHref(href: string): boolean {
+  return href.startsWith('#')
+}
 
 /** Strip executable markup while keeping SVG shapes and SMIL animation. */
 export function sanitizeArticleHtml(html: unknown): string {
@@ -48,24 +139,40 @@ export function sanitizeArticleHtml(html: unknown): string {
   const source = html.trim()
   if (!source || source.length > MAX_HTML_LENGTH) return ''
 
-  allowOnlySafeImages()
-  return DOMPurify.sanitize(source, {
-    USE_PROFILES: { html: true, svg: true, svgFilters: true },
-    ADD_TAGS: animationTags,
-    ADD_ATTR: animationAttributes,
-    FORBID_TAGS: [
-      'base',
-      'embed',
-      'foreignObject',
-      'form',
-      'iframe',
-      'link',
-      'meta',
-      'object',
+  return sanitizeHtml(source, {
+    allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', ...svgTags],
+    allowedAttributes: {
+      ...sanitizeHtml.defaults.allowedAttributes,
+      img: ['src', 'alt', 'title', 'width', 'height'],
+      '*': svgAttributes,
+    },
+    allowedSchemes: ['http', 'https', 'mailto', 'tel'],
+    allowedSchemesByTag: {
+      img: ['https'],
+    },
+    allowProtocolRelative: false,
+    disallowedTagsMode: 'discard',
+    nonTextTags: [
       'script',
       'style',
+      'textarea',
+      'option',
+      'xmp',
+      'iframe',
+      'foreignObject',
+      'noscript',
     ],
-    FORBID_ATTR: ['style'],
-    ALLOW_DATA_ATTR: false,
+    exclusiveFilter(frame) {
+      if (frame.tag === 'img') return !isSafeImageSrc(frame.attribs.src ?? '')
+      if (frame.tag === 'use') {
+        const href = frame.attribs.href ?? frame.attribs['xlink:href'] ?? ''
+        return !isSafeUseHref(href)
+      }
+      return false
+    },
+    parser: {
+      lowerCaseTags: false,
+      lowerCaseAttributeNames: false,
+    },
   }).trim()
 }
